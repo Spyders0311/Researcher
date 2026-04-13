@@ -1,0 +1,413 @@
+{
+  "cases": [
+    {
+      "id": "case_harborline",
+      "name": "Harborline Logistics Supplier Vetting",
+      "objective": "Decide whether to engage Harborline Logistics as a compliance-sensitive fulfillment partner for a 12-month pilot.",
+      "target": {
+        "type": "company",
+        "name": "Harborline Logistics LLC"
+      },
+      "entities": [
+        {
+          "id": "entity_1",
+          "name": "Harborline Logistics LLC",
+          "type": "company",
+          "role": "Target entity",
+          "notes": "US-based private logistics contractor.",
+          "aliases": [
+            "Harborline Logistics",
+            "Harborline"
+          ],
+          "relatedEntityIds": [
+            "entity_3"
+          ],
+          "addresses": [
+            "2209 Dockside Ave, Savannah, GA"
+          ],
+          "domains": [
+            "harborline-logistics.com"
+          ]
+        },
+        {
+          "id": "entity_2",
+          "name": "Anika Rowe",
+          "type": "person",
+          "role": "CEO",
+          "notes": "Public-facing executive; appears in industry conferences.",
+          "aliases": [
+            "Anika M. Rowe"
+          ],
+          "relatedEntityIds": [
+            "entity_1",
+            "entity_4"
+          ],
+          "addresses": [],
+          "domains": [
+            "rowe-consult.com"
+          ]
+        },
+        {
+          "id": "entity_3",
+          "name": "Pierside Holdings BV",
+          "type": "organization",
+          "role": "Minority investor",
+          "notes": "Foreign holding structure appears in prior financing release.",
+          "aliases": [
+            "Pierside BV"
+          ],
+          "relatedEntityIds": [
+            "entity_1",
+            "entity_4"
+          ],
+          "addresses": [
+            "2209 Dockside Ave, Savannah, GA"
+          ],
+          "domains": [
+            "pierside-holdings.eu"
+          ]
+        },
+        {
+          "id": "entity_4",
+          "name": "Dock Meridian Distribution LLC",
+          "type": "company",
+          "role": "Related distributor",
+          "notes": "Distributor receiving extended terms in lender package.",
+          "aliases": [
+            "Dock Meridian"
+          ],
+          "relatedEntityIds": [
+            "entity_1",
+            "entity_3"
+          ],
+          "addresses": [
+            "2209 Dockside Ave, Savannah, GA"
+          ],
+          "domains": [
+            "dockmeridian.co"
+          ]
+        }
+      ],
+      "entityResolutionLinks": [
+        {
+          "id": "link_1",
+          "leftEntityId": "entity_1",
+          "rightEntityId": "entity_4",
+          "linkType": "shares_address",
+          "confidence": "high",
+          "notes": "Target and distributor share the same operating address in registry filings."
+        },
+        {
+          "id": "link_2",
+          "leftEntityId": "entity_3",
+          "rightEntityId": "entity_4",
+          "linkType": "related_entity",
+          "confidence": "medium",
+          "notes": "Board observer overlap from ownership registry excerpts."
+        }
+      ],
+      "sources": [
+        {
+          "id": "source_1",
+          "title": "Georgia Secretary of State registry filing #2025-99814",
+          "sourceType": "registry",
+          "citation": "Public state corporate registry filing.",
+          "sourceDate": "2025-11-09",
+          "reliability": "high",
+          "freshness": "aging",
+          "defaultKind": "direct",
+          "notes": "Entity status and registered office details.",
+          "createdAt": "2026-03-31T21:45:00.000Z",
+          "updatedAt": "2026-03-31T21:45:00.000Z"
+        },
+        {
+          "id": "source_2",
+          "title": "Q4 lender package summary provided by target",
+          "sourceType": "company_disclosure",
+          "citation": "Target-provided lender deck extract.",
+          "sourceDate": "2026-02-14",
+          "reliability": "medium",
+          "freshness": "current",
+          "defaultKind": "direct",
+          "notes": "Useful for directional trends but unaudited.",
+          "createdAt": "2026-03-31T21:45:00.000Z",
+          "updatedAt": "2026-03-31T21:45:00.000Z"
+        },
+        {
+          "id": "source_3",
+          "title": "Beneficial ownership network index export",
+          "sourceType": "network_index",
+          "citation": "Public beneficial ownership index export.",
+          "sourceDate": "2026-03-01",
+          "reliability": "medium",
+          "freshness": "current",
+          "defaultKind": "inferred",
+          "notes": "Requires manual verification for identity ambiguity.",
+          "createdAt": "2026-03-31T21:45:00.000Z",
+          "updatedAt": "2026-03-31T21:45:00.000Z"
+        },
+        {
+          "id": "source_4",
+          "title": "County civil case index #CV-2026-1187",
+          "sourceType": "court_record",
+          "citation": "County public docket index.",
+          "sourceDate": "2026-03-12",
+          "reliability": "high",
+          "freshness": "current",
+          "defaultKind": "direct",
+          "notes": "Complaint filing confirmed; no final disposition yet.",
+          "createdAt": "2026-03-31T21:45:00.000Z",
+          "updatedAt": "2026-03-31T21:45:00.000Z"
+        }
+      ],
+      "threads": [
+        {
+          "id": "thread_1",
+          "parentThreadId": null,
+          "childThreadIds": [
+            "thread_2"
+          ],
+          "lane": "funding_financial",
+          "title": "Unusual related-party receivable growth",
+          "anomaly": "Receivables linked to a related distributor grew 41% in one quarter while revenue increased only 8%.",
+          "status": "active",
+          "nextAction": "Verify related-party terms and compare payment timing against baseline customer cohort.",
+          "resolution": "",
+          "confidence": "medium",
+          "createdAt": "2026-03-31T21:45:00.000Z",
+          "updatedAt": "2026-03-31T21:45:00.000Z",
+          "resolvedAt": null
+        },
+        {
+          "id": "thread_2",
+          "parentThreadId": "thread_1",
+          "childThreadIds": [],
+          "lane": "ownership_governance",
+          "title": "Potential overlap between investor nominee and distributor",
+          "anomaly": "A board observer appears in registry records connected to the distributor receiving extended terms.",
+          "status": "open",
+          "nextAction": "Confirm individual identity match and document control rights.",
+          "resolution": "",
+          "confidence": "low",
+          "createdAt": "2026-03-31T21:45:00.000Z",
+          "updatedAt": "2026-03-31T21:45:00.000Z",
+          "resolvedAt": null
+        },
+        {
+          "id": "thread_3",
+          "parentThreadId": null,
+          "childThreadIds": [],
+          "lane": "litigation_reputation",
+          "title": "Allegations in labor complaint",
+          "anomaly": "A public complaint alleges underreported driver hours at one regional depot.",
+          "status": "blocked",
+          "nextAction": "Obtain authoritative court docket update and regulator disposition.",
+          "resolution": "",
+          "confidence": "low",
+          "createdAt": "2026-03-31T21:45:00.000Z",
+          "updatedAt": "2026-03-31T21:45:00.000Z",
+          "resolvedAt": null
+        }
+      ],
+      "evidenceLog": [
+        {
+          "id": "evidence_1",
+          "lane": "baseline",
+          "threadId": null,
+          "sourceId": "source_1",
+          "source": "Georgia Secretary of State registry filing #2025-99814",
+          "sourceDate": "2025-11-09",
+          "confidence": "high",
+          "kind": "direct",
+          "notes": "Confirms legal entity, formation date, and active status.",
+          "createdAt": "2026-03-31T21:45:00.000Z"
+        },
+        {
+          "id": "evidence_2",
+          "lane": "funding_financial",
+          "threadId": "thread_1",
+          "sourceId": "source_2",
+          "source": "Q4 lender package summary provided by target",
+          "sourceDate": "2026-02-14",
+          "confidence": "medium",
+          "kind": "direct",
+          "notes": "Shows receivable concentration increase but lacks underlying invoices.",
+          "createdAt": "2026-03-31T21:45:00.000Z"
+        },
+        {
+          "id": "evidence_3",
+          "lane": "network_relationships",
+          "threadId": "thread_2",
+          "sourceId": "source_3",
+          "source": "Beneficial ownership network index export",
+          "sourceDate": "2026-03-01",
+          "confidence": "medium",
+          "kind": "inferred",
+          "notes": "Name and address overlap suggest possible beneficial control link.",
+          "createdAt": "2026-03-31T21:45:00.000Z"
+        },
+        {
+          "id": "evidence_4",
+          "lane": "litigation_reputation",
+          "threadId": "thread_3",
+          "sourceId": "source_4",
+          "source": "County civil case index #CV-2026-1187",
+          "sourceDate": "2026-03-12",
+          "confidence": "high",
+          "kind": "direct",
+          "notes": "Complaint exists; no final disposition posted yet.",
+          "createdAt": "2026-03-31T21:45:00.000Z"
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "hypothesis_1",
+          "lane": "funding_financial",
+          "title": "Receivable growth reflects preferential related-party treatment",
+          "statement": "The target may be using distributor receivables to present inflated near-term revenue quality.",
+          "supportFor": [
+            "Receivable concentration grew faster than revenue",
+            "Potential governance overlap with distributor"
+          ],
+          "supportEvidenceIds": [
+            "evidence_2",
+            "evidence_3"
+          ],
+          "contradictions": [
+            "No payment defaults reported by primary lender"
+          ],
+          "contradictionEvidenceIds": [],
+          "weakens": [
+            "Aging bucket detail has not shown >90 day stress yet"
+          ],
+          "weakeningEvidenceIds": [
+            "evidence_2"
+          ],
+          "unresolvedGaps": [
+            "Need invoice-level aging detail",
+            "Need signed related-party policy"
+          ],
+          "confidence": "medium",
+          "updatedAt": "2026-03-31T21:45:00.000Z"
+        },
+        {
+          "id": "hypothesis_2",
+          "lane": "litigation_reputation",
+          "title": "Labor complaint may indicate controls weakness, not systemic fraud",
+          "statement": "Current allegations could be an isolated regional operations issue.",
+          "supportFor": [
+            "Complaint appears limited to one depot"
+          ],
+          "supportEvidenceIds": [
+            "evidence_4"
+          ],
+          "contradictions": [
+            "No audited compliance report available"
+          ],
+          "contradictionEvidenceIds": [],
+          "weakens": [
+            "Repeated overtime allegations in local media comments need verification"
+          ],
+          "weakeningEvidenceIds": [],
+          "unresolvedGaps": [
+            "Need regulator finding or settlement terms"
+          ],
+          "confidence": "low",
+          "updatedAt": "2026-03-31T21:45:00.000Z"
+        }
+      ],
+      "watchlist": [
+        {
+          "id": "watch_1",
+          "targetType": "company",
+          "targetId": "entity_1",
+          "label": "Harborline Logistics LLC",
+          "status": "watching",
+          "priority": "high",
+          "triggerNote": "Track new litigation filings and lien notices.",
+          "lastCheckedAt": "2026-03-30T14:00:00.000Z",
+          "nextCheckAt": "2026-04-02T14:00:00.000Z",
+          "notes": "Weekly cadence while pilot decision is pending.",
+          "createdAt": "2026-03-31T21:45:00.000Z",
+          "updatedAt": "2026-03-31T21:45:00.000Z"
+        },
+        {
+          "id": "watch_2",
+          "targetType": "domain",
+          "targetId": null,
+          "label": "dockmeridian.co",
+          "status": "needs_review",
+          "priority": "medium",
+          "triggerNote": "Domain appears in vendor portal and registry exports.",
+          "lastCheckedAt": "2026-03-31T13:15:00.000Z",
+          "nextCheckAt": "2026-04-01T13:15:00.000Z",
+          "notes": "Confirm whether TLS cert contacts tie back to known officers.",
+          "createdAt": "2026-03-31T21:45:00.000Z",
+          "updatedAt": "2026-03-31T21:45:00.000Z"
+        }
+      ],
+      "powerMap": [
+        {
+          "id": "pow_owner_entity_3",
+          "role": "owner",
+          "subjectEntityId": "entity_3",
+          "targetEntityId": "entity_1",
+          "basis": [
+            "Role: Minority investor",
+            "Registry ownership references"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "id": "pow_controller_entity_2",
+          "role": "controller",
+          "subjectEntityId": "entity_2",
+          "targetEntityId": "entity_1",
+          "basis": [
+            "Role: CEO"
+          ],
+          "confidence": "high"
+        },
+        {
+          "id": "pow_influencer_entity_4",
+          "role": "influencer",
+          "subjectEntityId": "entity_4",
+          "targetEntityId": "entity_1",
+          "basis": [
+            "Distributor receives unusual extended terms"
+          ],
+          "confidence": "medium"
+        }
+      ],
+      "confidenceRatings": {
+        "overall": "medium",
+        "byLane": {
+          "baseline": "high",
+          "ownership_governance": "low",
+          "funding_financial": "medium",
+          "network_relationships": "medium",
+          "operations_reality": "low",
+          "litigation_reputation": "medium",
+          "thread_worker": "medium",
+          "verification": "low"
+        }
+      },
+      "finalAssessment": {
+        "recommendation": "proceed_only_with_controls",
+        "rationale": "Material uncertainty remains around related-party exposure and open litigation. Opportunity may proceed only with controls tied to data transparency and compliance milestones.",
+        "controls": [
+          "Require invoice-level monthly receivable aging submissions",
+          "Contractual audit right for labor compliance records",
+          "Quarterly governance attestation covering related-party transactions"
+        ],
+        "openRisks": [
+          "Beneficial ownership overlap not fully resolved",
+          "No final litigation disposition"
+        ],
+        "updatedAt": "2026-03-31T21:45:00.000Z"
+      },
+      "createdAt": "2026-03-31T21:45:00.000Z",
+      "updatedAt": "2026-03-31T21:45:00.000Z"
+    }
+  ]
+}
